@@ -42,3 +42,7 @@ maven.zip
 .env
 .env.*
 !.env.example
+
+# Arquivos SQL temporários
+API.sql
+senha catalogo.sql

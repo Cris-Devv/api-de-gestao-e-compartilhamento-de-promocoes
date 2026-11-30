@@ -1,0 +1,36 @@
+
+### Consultar produtos cadastrados
+GET http://localhost:8080/produtos
+
+### Buscar produto pelo SKU
+GET http://localhost:8080/produtos/TEC-001
+
+### Cadastrar um produto físico
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "sku": "TEC-001",
+  "nome": "Teclado Mecanico RGB",
+  "preco": 249.90,
+  "ativo": true,
+  "tipoProduto": "FISICO",
+  "peso": 0.85,
+  "altura": 4.5,
+  "largura": 36.0,
+  "profundidade": 14.0
+}
+
+### Cadastrar um produto digital
+POST http://localhost:8080/produtos
+Content-Type: application/json
+
+{
+  "sku": "DIG-001",
+  "nome": "Curso Completo de Java",
+  "preco": 89.90,
+  "ativo": true,
+  "tipoProduto": "DIGITAL",
+  "linkDownload": "https://example.com/download/curso-java",
+  "tipoLicenca": "VITALICIA"
+}
