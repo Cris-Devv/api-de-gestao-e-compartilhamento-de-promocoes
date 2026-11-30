@@ -46,3 +46,4 @@ maven.zip
 # Arquivos SQL temporários
 API.sql
 senha catalogo.sql
+testesBD.sql

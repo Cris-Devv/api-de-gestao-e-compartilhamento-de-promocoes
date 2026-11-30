@@ -1,9 +1,28 @@
+# Uma sequência de comandos para testar as funcionalidades da API e a conexão com o banco de dados
 
 ### Consultar produtos cadastrados
 GET http://localhost:8080/produtos
 
 ### Buscar produto pelo SKU
 GET http://localhost:8080/produtos/TEC-001
+
+### Consultar estoque do teclado
+GET http://localhost:8080/estoque/TEC-001
+
+### Consultar promoções cadastradas
+GET http://localhost:8080/promocoes
+
+### Consultar promoções de um produto físico
+GET http://localhost:8080/promocoes?produto=TEC-001
+
+### Consultar promoções de um produto digital
+GET http://localhost:8080/promocoes?produto=DIG-001
+
+### Consultar promoções por cupom
+GET http://localhost:8080/promocoes?cupom=NATAL10
+
+### Consulta de preço final de um produto
+GET http://localhost:8080/produtos/TEC-001/preco-final?quantidade=1
 
 ### Cadastrar um produto físico
 POST http://localhost:8080/produtos
@@ -33,4 +52,50 @@ Content-Type: application/json
   "tipoProduto": "DIGITAL",
   "linkDownload": "https://example.com/download/curso-java",
   "tipoLicenca": "VITALICIA"
+}
+
+### Repor estoque do teclado
+POST http://localhost:8080/estoque/TEC-001/reposicoes
+Content-Type: application/json
+
+{
+  "quantidade": 20
+}
+
+### Reserva estoque do teclado
+POST http://localhost:8080/estoque/TEC-001/reservas
+Content-Type: application/json
+
+{
+  "quantidade": 20
+}
+
+### Cadastra promoção por percentual no teclado
+POST http://localhost:8080/promocoes/percentual
+Content-Type: application/json
+
+{
+  "sku": "TEC-001",
+  "percentual": 15
+}
+
+### Cadastra promoção por quantidade no curso
+POST http://localhost:8080/promocoes/quantidade
+Content-Type: application/json
+
+{
+  "sku": "DIG-001",
+  "qtdMinima": 3,
+  "qtdGratis": 1
+}
+
+### Cadastra cupom promocional para o teclado
+POST http://localhost:8080/promocoes/cupons
+Content-Type: application/json
+
+{
+  "codigo": "NATAL10",
+  "valorFixo": 10.00,
+  "validade": "2027-12-31",
+  "skuEspecifico": "TEC-001"
 }
