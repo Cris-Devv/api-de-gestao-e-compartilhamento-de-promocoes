@@ -1,12 +1,12 @@
 # Uma sequência de comandos para testar as funcionalidades da API e a conexão com o banco de dados
 
-### Consultar produtos cadastrados
+### Buscar produtos cadastrados
 GET http://localhost:8080/produtos
 
 ### Buscar produto pelo SKU
 GET http://localhost:8080/produtos/TEC-001
 
-### Consultar estoque do teclado
+### Consultar estoque de um produto
 GET http://localhost:8080/estoque/TEC-001
 
 ### Consultar promoções cadastradas
@@ -23,6 +23,15 @@ GET http://localhost:8080/promocoes?cupom=NATAL10
 
 ### Consulta de preço final de um produto
 GET http://localhost:8080/produtos/TEC-001/preco-final?quantidade=1
+
+### Consulta de preço final de um produto com cupom aplicado
+GET http://localhost:8080/produtos/TEC-001/preco-final?quantidade=1&cupom=NATAL10
+
+### Consulta de preço final de um produto com desconto de quantidade
+GET http://localhost:8080/produtos/DIG-001/preco-final?quantidade=3
+
+### Lista todos os catálogos
+GET http://localhost:8080/catalogos
 
 ### Cadastrar um produto físico
 POST http://localhost:8080/produtos
@@ -54,7 +63,7 @@ Content-Type: application/json
   "tipoLicenca": "VITALICIA"
 }
 
-### Repor estoque do teclado
+### Repor estoque de um produto
 POST http://localhost:8080/estoque/TEC-001/reposicoes
 Content-Type: application/json
 
@@ -62,7 +71,7 @@ Content-Type: application/json
   "quantidade": 20
 }
 
-### Reserva estoque do teclado
+### Reserva estoque de um produto
 POST http://localhost:8080/estoque/TEC-001/reservas
 Content-Type: application/json
 
@@ -70,7 +79,25 @@ Content-Type: application/json
   "quantidade": 20
 }
 
-### Cadastra promoção por percentual no teclado
+### Cadastro de um catálogo
+POST http://localhost:8080/catalogos
+Content-Type: application/json
+
+{
+  "nome": "Ofertas de Tecnologia",
+  "descricao": "Catálogo de produtos e ofertas de tecnologia"
+}
+
+### Adicionar produtos à um catálogo
+POST http://localhost:8080/catalogos/1/produtos
+Content-Type: application/json
+
+{
+  "sku": "DIG-001",
+  "ordem": 1
+}
+
+### Cadastra promoção por percentual em um produto
 POST http://localhost:8080/promocoes/percentual
 Content-Type: application/json
 
@@ -79,7 +106,7 @@ Content-Type: application/json
   "percentual": 15
 }
 
-### Cadastra promoção por quantidade no curso
+### Cadastra promoção por quantidade em um produto
 POST http://localhost:8080/promocoes/quantidade
 Content-Type: application/json
 
@@ -89,7 +116,7 @@ Content-Type: application/json
   "qtdGratis": 1
 }
 
-### Cadastra cupom promocional para o teclado
+### Cadastra cupom promocional para um produto
 POST http://localhost:8080/promocoes/cupons
 Content-Type: application/json
 
@@ -99,3 +126,18 @@ Content-Type: application/json
   "validade": "2027-12-31",
   "skuEspecifico": "TEC-001"
 }
+
+### Desativa uma promoção
+PATCH http://localhost:8080/promocoes/2/desativar
+
+### Altera a posição de um produto em um catálogo
+PATCH http://localhost:8080/catalogos/1/produtos
+Content-Type: application/json
+
+{
+  "sku": "DIG-001",
+  "ordem": 1
+}
+
+### Remove um produto de um catálogo
+DELETE http://localhost:8080/catalogos/1/produtos?sku=DIG-001
